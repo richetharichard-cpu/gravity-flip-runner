@@ -20,3 +20,7 @@ Open `index.html` in any modern browser. No install, no build step.
 - Add coins and a coin counter
 - Add a new character in `characters.js`
 - Add moving obstacles or a gravity-flip-while-airborne power-up
+
+## Live demo
+
+Play it here: https://gravity-flip-runner-4aat.netlify.app/
