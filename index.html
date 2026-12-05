@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gravity Flip Runner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="wrap">
+    <canvas id="game" width="900" height="500" aria-label="Gravity Flip Runner game"></canvas>
+
+    <!-- Character select -->
+    <section id="menu" class="overlay">
+      <h1>Gravity Flip Runner</h1>
+      <p class="sub">Pick your runner, then flip between floor and ceiling to dodge everything.</p>
+      <div id="chars" role="radiogroup" aria-label="Choose a character"></div>
+      <button id="startBtn" class="btn">Start running</button>
+      <p class="hint">Flip: <kbd>Space</kbd> / <kbd>&uarr;</kbd> / tap &nbsp;&nbsp; Choose: <kbd>&larr;</kbd> <kbd>&rarr;</kbd> &nbsp;&nbsp; Mute: <kbd>M</kbd></p>
+    </section>
+
+    <!-- Game over -->
+    <section id="over" class="overlay hidden">
+      <h2>Crashed!</h2>
+      <p id="finalScore" class="big"></p>
+      <p id="bestScore" class="sub"></p>
+      <div class="row">
+        <button id="againBtn" class="btn">Run again</button>
+        <button id="changeBtn" class="btn ghost">Change character</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/characters.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+:root {
+  --night: #120f2b;
+  --panel: #1e1a44;
+  --magenta: #ff3d81;
+  --cyan: #2ee6d6;
+  --amber: #ffc857;
+  --ink: #f3f0ff;
+  --muted: #a9a3d6;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--night);
+  color: var(--ink);
+  font-family: "Chakra Petch", system-ui, sans-serif;
+}
+
+body { display: grid; place-items: center; }
+
+#wrap {
+  position: relative;
+  width: min(100vw, 900px);
+  aspect-ratio: 9 / 5;
+  touch-action: manipulation;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 10px;
+  background: var(--night);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  text-align: center;
+  background: rgba(18, 15, 43, 0.88);
+  border-radius: 10px;
+}
+
+.hidden { display: none; }
+
+h1 { margin: 0; font-size: clamp(1.5rem, 5vw, 2.6rem); letter-spacing: 0.02em; }
+h2 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.4rem); color: var(--magenta); }
+.sub { margin: 0; color: var(--muted); font-size: clamp(0.8rem, 2vw, 1rem); max-width: 46ch; }
+.big { margin: 0; font-size: clamp(1.6rem, 5vw, 2.6rem); color: var(--amber); font-weight: 700; }
+
+#chars { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+.char-card {
+  width: clamp(72px, 18vw, 112px);
+  padding: 8px 6px 10px;
+  background: var(--panel);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.char-card canvas { width: 100%; height: auto; background: transparent; }
+.char-card span { display: block; font-size: 0.85rem; margin-top: 4px; }
+.char-card[aria-checked="true"] { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(46, 230, 214, 0.25); }
+.char-card:focus-visible, .btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+.row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+.btn {
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--magenta);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn:hover { filter: brightness(1.1); }
+.btn.ghost { background: transparent; border: 2px solid var(--muted); color: var(--ink); }
+
+.hint { margin: 0; color: var(--muted); font-size: 0.8rem; }
+kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  font-family: inherit;
+}
